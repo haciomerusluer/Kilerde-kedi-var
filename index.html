@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kilerde Kedi Var - İnteraktif Okuma Oyunu</title>
+  <title>Eymen'in İnteraktif Okuma Kitaplığı</title>
   <style>
     :root {
       --primary: #ff6b35;
       --primary-dark: #e0531f;
       --secondary: #2ec4b6;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
       --accent: #ffbf69;
       --bg: #fff8f0;
       --card: #ffffff;
@@ -29,7 +31,7 @@
     body {
       margin: 0;
       padding: 0;
-      background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%);
+      background: linear-gradient(135deg, #fff8f0 0%, #e0fbfc 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -111,15 +113,45 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-emoji {
-      font-size: 4rem;
-      text-align: center;
-      margin: 6px 0 10px;
+    .book-grid { display: grid; gap: 12px; margin-top: 16px; }
+
+    .book-card {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
     }
 
-    .center {
-      text-align: center;
+    .book-card:hover {
+      border-color: var(--primary);
+      background: #fff8ee;
+      transform: translateY(-2px);
     }
+
+    .book-icon {
+      font-size: 2.5rem;
+      background: #fff;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      flex-shrink: 0;
+    }
+
+    .book-info h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--text); }
+    .book-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+
+    .hero-emoji { font-size: 4rem; text-align: center; margin: 6px 0 10px; }
+    .center { text-align: center; }
 
     .badge {
       display: inline-block;
@@ -134,12 +166,7 @@
       letter-spacing: 0.4px;
     }
 
-    .question-text {
-      font-size: 1.15rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin: 8px 0 18px;
-    }
+    .question-text { font-size: 1.15rem; font-weight: 700; line-height: 1.45; margin: 8px 0 18px; }
 
     .btn {
       width: 100%;
@@ -149,12 +176,10 @@
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.1s ease, background 0.2s ease;
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-primary {
       background: var(--primary);
@@ -162,20 +187,23 @@
       box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
+    .btn-primary:hover { background: var(--primary-dark); }
 
-    .btn-secondary {
-      background: var(--secondary);
+    .btn-whatsapp {
+      background: var(--whatsapp);
       color: #fff;
-      margin-top: 10px;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+      margin-bottom: 10px;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .options {
-      display: grid;
-      gap: 10px;
-    }
+    .btn-whatsapp:hover { background: var(--whatsapp-dark); }
+
+    .btn-secondary { background: var(--secondary); color: #fff; margin-top: 10px; }
+    .btn-ghost { background: #edf2f4; color: var(--text); margin-top: 10px; }
+
+    .options { display: grid; gap: 10px; }
 
     .opt-btn {
       text-align: left;
@@ -187,31 +215,13 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: #fff8ee;
-    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #fff8ee; }
+    .opt-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+    .opt-btn.wrong { background: #f8d7da; border-color: var(--danger); color: #721c24; }
 
-    .opt-btn.correct {
-      background: #d4edda;
-      border-color: var(--success);
-      color: #155724;
-    }
-
-    .opt-btn.wrong {
-      background: #f8d7da;
-      border-color: var(--danger);
-      color: #721c24;
-    }
-
-    .tf-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .tf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .tf-btn {
       padding: 20px 10px;
@@ -247,15 +257,9 @@
       font-weight: 800;
       color: var(--primary);
       text-align: center;
-      cursor: pointer;
     }
 
-    .word-bank {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 
     .word-chip {
       background: #edf2f4;
@@ -269,16 +273,7 @@
       user-select: none;
     }
 
-    .word-chip.selected {
-      background: var(--accent);
-      border-color: var(--primary);
-    }
-
-    .order-list {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
 
     .order-item {
       background: #f8f9fa;
@@ -292,10 +287,7 @@
       font-weight: 600;
     }
 
-    .order-item.picked {
-      background: #e0fbfc;
-      border-color: var(--secondary);
-    }
+    .order-item.picked { background: #e0fbfc; border-color: var(--secondary); }
 
     .order-num {
       width: 28px;
@@ -310,10 +302,7 @@
       flex-shrink: 0;
     }
 
-    .order-item.picked .order-num {
-      background: var(--secondary);
-      color: #fff;
-    }
+    .order-item.picked .order-num { background: var(--secondary); color: #fff; }
 
     .feedback {
       margin-top: 14px;
@@ -324,28 +313,11 @@
       display: none;
     }
 
-    .feedback.ok {
-      display: block;
-      background: #d4edda;
-      color: #155724;
-    }
+    .feedback.ok { display: block; background: #d4edda; color: #155724; }
+    .feedback.no { display: block; background: #f8d7da; color: #721c24; }
 
-    .feedback.no {
-      display: block;
-      background: #f8d7da;
-      color: #721c24;
-    }
-
-    .next-btn {
-      margin-top: 14px;
-      display: none;
-    }
-
-    .stars {
-      font-size: 2.3rem;
-      margin: 10px 0;
-      letter-spacing: 6px;
-    }
+    .next-btn { margin-top: 14px; display: none; }
+    .stars { font-size: 2.3rem; margin: 10px 0; letter-spacing: 6px; }
 
     .input-name {
       width: 100%;
@@ -369,16 +341,20 @@
     }
 
     @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(720deg);
-        opacity: 0;
-      }
+      to { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
 
-    .small-note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 6px;
+    .small-note { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
+
+    .summary-box {
+      text-align: left;
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -386,8 +362,8 @@
   <div class="app">
     <div class="header">
       <div class="title-group">
-        <h1>🐱 Kilerde Kedi Var</h1>
-        <p id="stepLabel">Eymen İçin Okuma Oyunu</p>
+        <h1 id="headerTitle">📚 Eymen'in Kitaplığı</h1>
+        <p id="stepLabel">Bir kitap seç ve başla!</p>
       </div>
       <div class="score-pill">⭐ <span id="score">0</span></div>
     </div>
@@ -400,136 +376,271 @@
   </div>
 
   <script>
-    const quizData = [
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Eser ve Ömer anneannelerinin evinde ne yerken şiddetli yağmur başladı?",
-        options: ["Çikolatalı pasta", "Kalp şeklinde kurabiye", "Elmalı kek", "Peynirli börek"],
-        answer: 1,
-        explain: "Kalp şeklindeki kurabiyelerini yerken şimşek çaktı ve yağmur başladı."
+    const books = {
+      kedi: {
+        title: "Kilerde Kedi Var",
+        icon: "🐱",
+        desc: "14 Soru • Şanslı kedinin hikayesi",
+        questions: [
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Eser ve Ömer anneannelerinin evinde ne yerken şiddetli yağmur başladı?",
+            options: ["Çikolatalı pasta", "Kalp şeklinde kurabiye", "Elmalı kek", "Peynirli börek"],
+            answer: 1,
+            explain: "Kalp şeklindeki kurabiyelerini yerken şimşek çaktı ve yağmur başladı."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Anneanne çok neşeli ve hareketli, dede ise çok sakin biridir.",
+            answer: true,
+            explain: "Harika! Kitabın başında anneanne neşeli, dede ise sakin olarak anlatılıyor."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Yağmur yağınca bahçeye çıkamayan Ömer'i dedesi hangi oyunla sevindirdi?",
+            options: ["Satranç", "Saklambaç", "Kart oyunu", "Yapboz"],
+            answer: 0,
+            explain: "Dede hiç konuşmadan kalkıp satranç takımını çıkardı."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Satranç maçını bu kez kim kazandı?",
+            options: ["Dede", "Eser", "Ömer", "Anneanne"],
+            answer: 2,
+            explain: "Bu kez Ömer dedeyi yendi!"
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Kedi sesini kilerde ilk duyan kişi Ömer olmuştur.",
+            answer: false,
+            explain: "Yanlış! Reçel kavanozlarını raflara dizerken sesi ilk duyan kişi Eser'di."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Eser mis gibi ",
+            after: " dolu kavanozları kilere taşıyıp raflara yerleştirdi.",
+            words: ["reçel", "turşu", "bal", "zeytin"],
+            answer: "reçel",
+            explain: "Eser anneanneye yardım edip reçel kavanozlarını raflara yerleştirdi."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Dede ve çocuklar ıslanan kediyi nerede buldular?",
+            options: ["Çatı katında", "Kilerin penceresinde", "Arabanın altında", "Ağacın dalında"],
+            answer: 1,
+            explain: "Kedicik yağmurdan korunmak için kilerin penceresine sığınmıştı."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Dede dışarı çıkarken yağmurda ıslanmamak için lastik çizmelerini giydi.",
+            answer: true,
+            explain: "Doğru! Dede lastik çizmelerini, çocuklar da yağmurluklarını giydi."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Anneanne kedi için önceden bir ",
+            after: " hazırlamıştı.",
+            words: ["sepet", "minder", "beşik", "kutu"],
+            answer: "minder",
+            explain: "Kediyi havluyla kurulayıp anneannenin hazırladığı minderin üzerine koydular."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Kedi önüne konulan sütü içince ne yaptı?",
+            options: ["Dışarı kaçtı", "Esnedi", "Yüksek sesle havladı", "Minderi yırttı"],
+            answer: 1,
+            explain: "Tir tir titreyen kedicik sütü içince rahatlayıp esnedi."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Şans uyanınca ağzında bir ",
+            after: " ile odanın içinde koşmaya başladı.",
+            words: ["top", "yumak", "terlik", "kurabiye"],
+            answer: "yumak",
+            explain: "Şans oyun oynamayı çok sevdi, ağzında yumakla koştu."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Eser ve Ömer kedinin adını neden 'Şans' koydular?",
+            options: [
+              "Rengi sarı olduğu için",
+              "Hem onlara hem kendine şans getirsin diye",
+              "Çok hızlı koştuğu için",
+              "Dedenin en sevdiği isim olduğu için"
+            ],
+            answer: 1,
+            explain: "Ömer 'Hem bize hem kendine şans getirsin' diyerek bu adı beğendi."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Hikayenin sonunda anne ve baba eve gelince kediyi dışarı bıraktılar.",
+            answer: false,
+            explain: "Yanlış! Anne kediyi hemen kucağına aldı ve artık bir kedileri oldu."
+          },
+          {
+            type: "order",
+            badge: "Olayları Sıralayalım",
+            question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:",
+            items: [
+              "Dede ve Ömer evde satranç oynadılar.",
+              "Eser, kilerde 'Miyavvv!' sesini duydu.",
+              "Kilerin penceresine sığınmış ıslak kediyi buldular.",
+              "Eser ve Ömer kediye 'Şans' adını verdiler.",
+              "Anne ve baba eve gelince Şans ayaklarına dolandı."
+            ],
+            explain: "Doğru sıra: Satranç → Miyav sesi → Kediyi bulma → Şans adı → Anne babanın gelmesi."
+          }
+        ]
       },
-      {
-        type: "tf",
-        badge: "Doğru / Yanlış",
-        question: "Anneanne çok neşeli ve hareketli, dede ise çok sakin biridir.",
-        answer: true,
-        explain: "Harika! Kitabın başında anneanne neşeli, dede ise sakin olarak anlatılıyor."
-      },
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Yağmur yağınca bahçeye çıkamayan Ömer'i dedesi hangi oyunla sevindirdi?",
-        options: ["Satranç", "Saklambaç", "Kart oyunu", "Yapboz"],
-        answer: 0,
-        explain: "Dede hiç konuşmadan kalkıp satranç takımını çıkardı."
-      },
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Satranç maçını bu kez kim kazandı?",
-        options: ["Dede", "Eser", "Ömer", "Anneanne"],
-        answer: 2,
-        explain: "Bu kez Ömer dedeyi yendi!"
-      },
-      {
-        type: "tf",
-        badge: "Doğru / Yanlış",
-        question: "Kedi sesini kilerde ilk duyan kişi Ömer olmuştur.",
-        answer: false,
-        explain: "Yanlış! Reçel kavanozlarını raflara dizerken sesi ilk duyan kişi Eser'di."
-      },
-      {
-        type: "fill",
-        badge: "Boşluk Doldurma",
-        before: "Eser mis gibi ",
-        after: " dolu kavanozları kilere taşıyıp raflara yerleştirdi.",
-        words: ["reçel", "turşu", "bal", "zeytin"],
-        answer: "reçel",
-        explain: "Eser anneanneye yardım edip reçel kavanozlarını raflara yerleştirdi."
-      },
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Dede ve çocuklar ıslanan kediyi nerede buldular?",
-        options: ["Çatı katında", "Kilerin penceresinde", "Arabanın altında", "Ağacın dalında"],
-        answer: 1,
-        explain: "Kedicik yağmurdan korunmak için kilerin penceresine sığınmıştı."
-      },
-      {
-        type: "tf",
-        badge: "Doğru / Yanlış",
-        question: "Dede dışarı çıkarken yağmurda ıslanmamak için lastik çizmelerini giydi.",
-        answer: true,
-        explain: "Doğru! Dede lastik çizmelerini, çocuklar da yağmurluklarını giydi."
-      },
-      {
-        type: "fill",
-        badge: "Boşluk Doldurma",
-        before: "Anneanne kedi için önceden bir ",
-        after: " hazırlamıştı.",
-        words: ["sepet", "minder", "beşik", "kutu"],
-        answer: "minder",
-        explain: "Kediyi havluyla kurulayıp anneannenin hazırladığı minderin üzerine koydular."
-      },
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Kedi önüne konulan sütü içince ne yaptı?",
-        options: ["Dışarı kaçtı", "Esnedi", "Yüksek sesle havladı", "Minderi yırttı"],
-        answer: 1,
-        explain: "Tir tir titreyen kedicik sütü içince rahatlayıp esnedi."
-      },
-      {
-        type: "fill",
-        badge: "Boşluk Doldurma",
-        before: "Şans uyanınca ağzında bir ",
-        after: " ile odanın içinde koşmaya başladı.",
-        words: ["top", "yumak", "terlik", "kurabiye"],
-        answer: "yumak",
-        explain: "Şans oyun oynamayı çok sevdi, ağzında yumakla koştu."
-      },
-      {
-        type: "mcq",
-        badge: "Çoktan Seçmeli",
-        question: "Eser ve Ömer kedinin adını neden 'Şans' koydular?",
-        options: [
-          "Rengi sarı olduğu için",
-          "Hem onlara hem kendine şans getirsin diye",
-          "Çok hızlı koştuğu için",
-          "Dedenin en sevdiği isim olduğu için"
-        ],
-        answer: 1,
-        explain: "Ömer 'Hem bize hem kendine şans getirsin' diyerek bu adı beğendi."
-      },
-      {
-        type: "tf",
-        badge: "Doğru / Yanlış",
-        question: "Hikayenin sonunda anne ve baba eve gelince kediyi dışarı bıraktılar.",
-        answer: false,
-        explain: "Yanlış! Anne kediyi hemen kucağına aldı ve artık bir kedileri oldu."
-      },
-      {
-        type: "order",
-        badge: "Olayları Sıralayalım",
-        question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:",
-        items: [
-          "Dede ve Ömer evde satranç oynadılar.",
-          "Eser, kilerde 'Miyavvv!' sesini duydu.",
-          "Kilerin penceresine sığınmış ıslak kediyi buldular.",
-          "Eser ve Ömer kediye 'Şans' adını verdiler.",
-          "Anne ve baba eve gelince Şans ayaklarına dolandı."
+      emircan: {
+        title: "Emircan Öğreniyor (Su)",
+        icon: "☁️",
+        desc: "14 Soru • Yağmur bulutu ile yolculuk",
+        questions: [
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Okul sona erince Emircan tatil için kimin yanına, nereye gitti?",
+            options: ["Teyzesinin yanına şehre", "Dedesinin yanına köye", "Amcasının yanına denize", "Dayısının yanına dağa"],
+            answer: 1,
+            explain: "Emircan tatilde dedesinin yanına köye gitti."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Emircan köyde sabahları kimin sesiyle uyanıp, hangi köpekle oynuyordu?",
+            options: ["Horoz sesiyle - Gümüş", "Kuş sesiyle - Karabaş", "Kedi sesiyle - Pamuk", "Köpek sesiyle - Fındık"],
+            answer: 0,
+            explain: "Sabahları horozun sesiyle uyanıp köpekleri Gümüş ile oynuyordu."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Emircan ve dedesi bazen birlikte fındık bahçelerinde dolaşıyorlardı.",
+            answer: true,
+            explain: "Doğru! Dedesiyle birlikte fındık bahçelerinde geziyorlardı."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Akşam televizyon haberlerinde neyin çok azaldığı söyleniyordu?",
+            options: ["Ormanlardaki ağaçların", "Barajların suyunun", "Gökyüzündeki yıldızların", "Köydeki evlerin"],
+            answer: 1,
+            explain: "Haberlerde barajların suyunun çok azaldığı söyleniyordu."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Dedesine göre suyumuzu boşa harcamamak için ",
+            after: " kadar su tüketmeliyiz.",
+            words: ["ihtiyacımız", "istediğimiz", "bulduğumuz", "fazlası"],
+            answer: "ihtiyacımız",
+            explain: "Dedesi: 'İhtiyacımız kadar su tüketmeliyiz, muslukları açık bırakmamalıyız.' dedi."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Emircan yatağına yattığında kendisini bir anda nerede buldu?",
+            options: ["Dev bir geminin içinde", "Gri bir bulutun üzerinde", "Kuşun kanadında", "Uçan bir halının üstünde"],
+            answer: 1,
+            explain: "Kendisini bir anda gri bir yağmur bulutunun üzerinde gökyüzüne yükselirken buldu."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Yağmur bulutu, çok üşüyünce kar olup yağdığını söyledi.",
+            answer: true,
+            explain: "Doğru! 'Biraz üşüyünce damlacık olurum, çok üşürsem kar olur yağarım.' dedi."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Çiçeklerin renk renk açtığı 'Mutlu İnsanlar Ülkesi'nde insanlar suyu nasıl kullanıyordu?",
+            options: ["Muslukları açık bırakıyordu", "Sadece ihtiyacı kadarını kullanıyordu", "Suları kirletiyordu", "Hiç su içmiyordu"],
+            answer: 1,
+            explain: "Orada kimse suyu boşa harcamıyor, herkes ihtiyacı kadar kullanıyordu."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Bulut, bitkilerin olmadığı ve hayvanların zayıf olduğu ülkeye gelince korkudan ",
+            after: " başladı.",
+            words: ["gülmeye", "titremeye", "şarkı söylemeye", "uyumaya"],
+            answer: "titremeye",
+            explain: "İnsanlar suyu boşa harcayıp çevreyi kirlettikleri için bulut korkudan titremeye başladı."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Buluttan su damladıkça ve güneşin etkisiyle buluta ne oldu?",
+            options: ["Daha da büyüdü", "Küçüldü ve kayboluverdi", "Rengi kırmızı oldu", "Buz tuttu"],
+            answer: 1,
+            explain: "Su damladıkça bulut küçüldü ve güneşin etkisiyle ortadan kayboldu."
+          },
+          {
+            type: "mcq",
+            badge: "Çoktan Seçmeli",
+            question: "Emircan hızla düşerken onu kim yakalayıp kurtardı?",
+            options: ["Bir leylek", "Bir kartal", "Bir uçak", "Dedesi"],
+            answer: 1,
+            explain: "Bir kartal Emircan'ı kaptığı gibi oradan uzaklaştırıp kurtardı."
+          },
+          {
+            type: "tf",
+            badge: "Doğru / Yanlış",
+            question: "Kartal, Emircan'a suyu dikkatli kullandığı için teşekkür etti.",
+            answer: true,
+            explain: "Doğru! Kartal 'Asıl biz sana teşekkür ederiz, suyu boş yere harcamıyorsun.' dedi."
+          },
+          {
+            type: "fill",
+            badge: "Boşluk Doldurma",
+            before: "Sabah olduğunda Emircan, köpekleri ",
+            after: " havlamasını duyarak uyandı.",
+            words: ["Gümüş'ün", "Şans'ın", "Pamuk'un", "Duman'ın"],
+            answer: "Gümüş'ün",
+            explain: "Emircan Gümüş'ün havlamasıyla uyandı ve rüyasını dedesine anlattı."
+          },
+          {
+            type: "order",
+            badge: "Olayları Sıralayalım",
+            question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:",
+            items: [
+              "Dedesi ile barajlardaki suyun azaldığı haberini izlediler.",
+              "Emircan gri bir yağmur bulutunun üzerine çıktı.",
+              "Mutlu İnsanlar Ülkesi'ni ve kirli ülkeyi gezdiler.",
+              "Bulut kaybolunca düşen Emircan'ı bir kartal kurtardı.",
+              "Gümüş'ün havlamasıyla uyanıp rüyasını dedesine anlattı."
+            ],
+            explain: "Doğru sıra: Haber → Bulut → Ülkeler → Kartal → Uyanış."
+          }
         ]
       }
-    ];
+    };
 
+    let currentBookKey = null;
     let index = -1;
     let score = 0;
     let playerName = "Eymen";
     let locked = false;
     let pickedOrder = [];
+    let wrongList = [];
 
     const screen = document.getElementById("screen");
+    const headerTitle = document.getElementById("headerTitle");
     const scoreEl = document.getElementById("score");
     const stepLabel = document.getElementById("stepLabel");
     const progressBar = document.getElementById("progressBar");
@@ -547,16 +658,14 @@
           osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.2);
           gain.gain.setValueAtTime(0.12, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.45);
+          osc.start(); osc.stop(ctx.currentTime + 0.45);
         } else {
           osc.type = "triangle";
           osc.frequency.setValueAtTime(240, ctx.currentTime);
           osc.frequency.setValueAtTime(180, ctx.currentTime + 0.12);
           gain.gain.setValueAtTime(0.12, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.3);
+          osc.start(); osc.stop(ctx.currentTime + 0.3);
         }
       } catch (e) {}
     }
@@ -577,30 +686,72 @@
 
     function updateHeader() {
       scoreEl.textContent = score;
+      if (!currentBookKey) {
+        headerTitle.textContent = "📚 Eymen'in Kitaplığı";
+        stepLabel.textContent = "Bir kitap seç ve başla!";
+        progressBar.style.width = "0%";
+        return;
+      }
+      const book = books[currentBookKey];
+      headerTitle.textContent = `${book.icon} ${book.title}`;
       if (index < 0) {
         stepLabel.textContent = "Hazır mısın?";
         progressBar.style.width = "0%";
-      } else if (index >= quizData.length) {
+      } else if (index >= book.questions.length) {
         stepLabel.textContent = "Oyun Bitti! 🎉";
         progressBar.style.width = "100%";
       } else {
-        stepLabel.textContent = `Soru ${index + 1} / ${quizData.length}`;
-        progressBar.style.width = `${Math.round(((index) / quizData.length) * 100)}%`;
+        stepLabel.textContent = `Soru ${index + 1} / ${book.questions.length}`;
+        progressBar.style.width = `${Math.round((index / book.questions.length) * 100)}%`;
       }
     }
 
-    function renderStart() {
+    function renderLibrary() {
+      currentBookKey = null;
+      index = -1;
       updateHeader();
       screen.innerHTML = `
         <div class="center">
-          <div class="hero-emoji">🐱🌧️</div>
+          <div class="hero-emoji">📚✨</div>
+          <span class="badge">Hoş Geldin ${playerName}</span>
+          <h2 style="margin:6px 0 8px;">Hangi kitabı çözelim?</h2>
+          <p style="color:#6c757d; margin-bottom:14px;">Okuduğun kitabı seç, soruları bilip yıldızları topla!</p>
+        </div>
+        <div class="book-grid">
+          ${Object.entries(books).map(([key, b]) => `
+            <div class="book-card" onclick="selectBook('${key}')">
+              <div class="book-icon">${b.icon}</div>
+              <div class="book-info">
+                <h3>${b.title}</h3>
+                <p>${b.desc}</p>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function selectBook(key) {
+      currentBookKey = key;
+      index = -1;
+      score = 0;
+      renderStart();
+    }
+
+    function renderStart() {
+      const book = books[currentBookKey];
+      updateHeader();
+      screen.innerHTML = `
+        <div class="center">
+          <div class="hero-emoji">${book.icon}</div>
           <span class="badge">İnteraktif Hikaye Testi</span>
-          <h2 style="margin:6px 0 10px;">Kilerde Kedi Var</h2>
+          <h2 style="margin:6px 0 10px;">${book.title}</h2>
           <p style="color:#6c757d; line-height:1.5; margin-bottom:18px;">
-            Hikayeyi güzelce okuduğuna göre <strong>${quizData.length} soruluk</strong> eğlenceli oyunumuzla yıldızları toplamaya hazır mısın?
+            Hikayeyi güzelce okuduğuna göre <strong>${book.questions.length} soruluk</strong> eğlenceli oyunumuzla yıldızları toplamaya hazır mısın?
           </p>
           <input id="playerInput" class="input-name" value="${playerName}" placeholder="Adını yaz..." />
           <button class="btn btn-primary" onclick="startGame()">Oyuna Başla 🚀</button>
+          <button class="btn btn-ghost" onclick="renderLibrary()">⬅️ Kitaplığa Dön</button>
         </div>
       `;
     }
@@ -610,6 +761,7 @@
       if (inp && inp.value.trim()) playerName = inp.value.trim();
       index = 0;
       score = 0;
+      wrongList = [];
       renderQuestion();
     }
 
@@ -617,20 +769,23 @@
       const fb = document.getElementById("feedback");
       fb.className = "feedback " + (isCorrect ? "ok" : "no");
       fb.innerHTML = (isCorrect ? "✅ Harikasın! " : "💡 Neredeyse! ") + text;
-      const nextBtn = document.getElementById("nextBtn");
-      nextBtn.style.display = "block";
+      document.getElementById("nextBtn").style.display = "block";
       if (isCorrect) {
         score += 10;
         scoreEl.textContent = score;
         playTone("ok");
       } else {
+        const q = books[currentBookKey].questions[index];
+        const qLabel = q.question || (q.before + "___" + q.after);
+        wrongList.push(`Soru ${index + 1}: ${qLabel}`);
         playTone("no");
       }
     }
 
     function nextQuestion() {
+      const book = books[currentBookKey];
       index++;
-      if (index >= quizData.length) {
+      if (index >= book.questions.length) {
         renderFinish();
       } else {
         renderQuestion();
@@ -641,7 +796,8 @@
       locked = false;
       pickedOrder = [];
       updateHeader();
-      const q = quizData[index];
+      const book = books[currentBookKey];
+      const q = book.questions[index];
 
       let bodyHtml = `<span class="badge">${q.badge}</span><div class="question-text">${q.question || ""}</div>`;
 
@@ -687,7 +843,7 @@
       bodyHtml += `
         <div id="feedback" class="feedback"></div>
         <button id="nextBtn" class="btn btn-primary next-btn" onclick="nextQuestion()">
-          ${index === quizData.length - 1 ? "Sonucu Gör 🏆" : "Sonraki Soru ➡️"}
+          ${index === book.questions.length - 1 ? "Sonucu Gör 🏆" : "Sonraki Soru ➡️"}
         </button>
       `;
 
@@ -707,7 +863,7 @@
     function answerMcq(choice) {
       if (locked) return;
       locked = true;
-      const q = quizData[index];
+      const q = books[currentBookKey].questions[index];
       const ok = choice === q.answer;
       document.getElementById(`opt-${q.answer}`).classList.add("correct");
       if (!ok) document.getElementById(`opt-${choice}`).classList.add("wrong");
@@ -717,7 +873,7 @@
     function answerTf(choice) {
       if (locked) return;
       locked = true;
-      const q = quizData[index];
+      const q = books[currentBookKey].questions[index];
       const ok = choice === q.answer;
       document.getElementById(q.answer ? "tf-true" : "tf-false").classList.add("correct");
       if (!ok) document.getElementById(choice ? "tf-true" : "tf-false").classList.add("wrong");
@@ -727,7 +883,7 @@
     function answerFill(word) {
       if (locked) return;
       locked = true;
-      const q = quizData[index];
+      const q = books[currentBookKey].questions[index];
       const slot = document.getElementById("blankSlot");
       slot.textContent = word;
       const ok = word === q.answer;
@@ -739,13 +895,10 @@
     function toggleOrder(pos, realIdx) {
       if (locked) return;
       const found = pickedOrder.findIndex(x => x.pos === pos);
-      if (found !== -1) {
-        pickedOrder.splice(found, 1);
-      } else {
-        pickedOrder.push({ pos, realIdx });
-      }
-      const list = window.__currentOrder;
-      list.forEach((_, i) => {
+      if (found !== -1) pickedOrder.splice(found, 1);
+      else pickedOrder.push({ pos, realIdx });
+
+      window.__currentOrder.forEach((_, i) => {
         const el = document.getElementById(`ord-${i}`);
         const num = document.getElementById(`ordnum-${i}`);
         const orderPos = pickedOrder.findIndex(x => x.pos === i);
@@ -761,45 +914,62 @@
 
     function checkOrder() {
       if (locked) return;
-      const q = quizData[index];
+      const q = books[currentBookKey].questions[index];
       if (pickedOrder.length < q.items.length) {
         alert("Lütfen tüm cümlelere sırayla dokun!");
         return;
       }
       locked = true;
       const isCorrect = pickedOrder.every((item, i) => item.realIdx === i);
-      showFeedback(
-        isCorrect,
-        isCorrect
-          ? "Hikayedeki tüm olayları kusursuz sıraya dizdin!"
-          : "Doğru sıra: Satranç → Miyav sesi → Kediyi bulma → Şans adı → Anne babanın gelmesi."
-      );
+      showFeedback(isCorrect, isCorrect ? "Hikayedeki tüm olayları kusursuz sıraya dizdin!" : q.explain);
     }
 
     function renderFinish() {
       updateHeader();
-      const maxScore = quizData.length * 10;
+      const book = books[currentBookKey];
+      const totalQ = book.questions.length;
+      const correctQ = totalQ - wrongList.length;
+      const maxScore = totalQ * 10;
       const ratio = score / maxScore;
       let stars = "⭐⭐⭐";
       let msg = "Sen gerçek bir Süper Okuyucusun!";
       if (ratio < 0.85) { stars = "⭐⭐"; msg = "Çok iyi iş çıkardın, harika okudun!"; }
       if (ratio < 0.5) { stars = "⭐"; msg = "Güzel denemeydi, tekrar oynayarak tüm yıldızları toplayabilirsin!"; }
 
+      const today = new Date().toLocaleDateString("tr-TR");
+      let waText = `Merhaba Öğretmenim,\n\n`;
+      waText += `Öğrenci: ${playerName}\n`;
+      waText += `Kitap: ${book.title}\n`;
+      waText += `Tarih: ${today}\n`;
+      waText += `Sonuç: ${correctQ} / ${totalQ} Doğru (${score} Puan)\n`;
+      if (wrongList.length === 0) {
+        waText += `\nTüm soruları doğru cevapladı! 🎉`;
+      } else {
+        waText += `\nTekrar bakılması gereken sorular:\n- ` + wrongList.join("\n- ");
+      }
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+
       launchConfetti();
       screen.innerHTML = `
         <div class="center">
-          <div class="hero-emoji">🏆🐱</div>
+          <div class="hero-emoji">🏆${book.icon}</div>
           <span class="badge">Tebrikler ${playerName}!</span>
           <div class="stars">${stars}</div>
           <h2 style="margin:6px 0;">${score} / ${maxScore} Puan</h2>
-          <p style="color:#6c757d; line-height:1.5; margin-bottom:20px;">${msg}</p>
+          <p style="color:#6c757d; line-height:1.5; margin-bottom:14px;">${msg}</p>
+          <div class="summary-box">
+            <strong>📊 Özet:</strong> ${correctQ} Doğru, ${wrongList.length} Yanlış<br>
+            ${wrongList.length > 0 ? `<small style="color:#6c757d;">Yanlış yapılan sorular mesaja otomatik eklendi.</small>` : `<small style="color:#155724;">Tüm sorular doğru!</small>`}
+          </div>
+          <a href="${waUrl}" target="_blank" class="btn btn-whatsapp">📲 Öğretmene Gönder (WhatsApp)</a>
           <button class="btn btn-primary" onclick="startGame()">Tekrar Oyna 🔁</button>
-          <button class="btn btn-secondary" onclick="index=-1; renderStart()">Başa Dön 🏠</button>
+          <button class="btn btn-secondary" onclick="renderLibrary()">📚 Diğer Kitabı Seç</button>
         </div>
       `;
     }
 
-    renderStart();
+    renderLibrary();
   </script>
 </body>
 </html>
