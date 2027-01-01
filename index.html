@@ -12,6 +12,7 @@
       --whatsapp: #25d366;
       --whatsapp-dark: #1da851;
       --accent: #ffbf69;
+      --purple: #7209b7;
       --bg: #fff8f0;
       --card: #ffffff;
       --text: #2b2d42;
@@ -60,17 +61,8 @@
       z-index: 10;
     }
 
-    .title-group h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: var(--primary);
-    }
-
-    .title-group p {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .title-group h1 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+    .title-group p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
 
     .score-pill {
       background: #fff3e0;
@@ -134,6 +126,11 @@
       transform: translateY(-2px);
     }
 
+    .book-card.syn-card {
+      background: #f3e8ff;
+      border-color: #d8b4fe;
+    }
+
     .book-icon {
       font-size: 2.5rem;
       background: #fff;
@@ -150,7 +147,7 @@
     .book-info h3 { margin: 0 0 4px; font-size: 1.05rem; color: var(--text); }
     .book-info p { margin: 0; font-size: 0.85rem; color: var(--muted); }
 
-    .hero-emoji { font-size: 4rem; text-align: center; margin: 6px 0 10px; }
+    .hero-emoji { font-size: 3.6rem; text-align: center; margin: 6px 0 10px; }
     .center { text-align: center; }
 
     .badge {
@@ -164,6 +161,11 @@
       margin-bottom: 10px;
       text-transform: uppercase;
       letter-spacing: 0.4px;
+    }
+
+    .badge.purple {
+      background: #f3e8ff;
+      color: var(--purple);
     }
 
     .question-text { font-size: 1.15rem; font-weight: 700; line-height: 1.45; margin: 8px 0 18px; }
@@ -189,6 +191,12 @@
 
     .btn-primary:hover { background: var(--primary-dark); }
 
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+      margin-top: 10px;
+    }
+
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #fff;
@@ -199,7 +207,6 @@
     }
 
     .btn-whatsapp:hover { background: var(--whatsapp-dark); }
-
     .btn-secondary { background: var(--secondary); color: #fff; margin-top: 10px; }
     .btn-ghost { background: #edf2f4; color: var(--text); margin-top: 10px; }
 
@@ -272,6 +279,33 @@
       cursor: pointer;
       user-select: none;
     }
+
+    .syn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .syn-item {
+      background: #f8f9fa;
+      border: 2px solid #e9ecef;
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .syn-item.active {
+      background: #e0fbfc;
+      border-color: var(--secondary);
+      transform: scale(1.02);
+    }
+
+    .syn-item .w1 { font-weight: 800; font-size: 1rem; color: var(--text); }
+    .syn-item .arrow { font-size: 0.85rem; color: var(--purple); margin: 2px 0; }
+    .syn-item .w2 { font-weight: 700; font-size: 0.98rem; color: var(--primary); }
 
     .order-list { display: grid; gap: 8px; margin-bottom: 14px; }
 
@@ -363,7 +397,7 @@
     <div class="header">
       <div class="title-group">
         <h1 id="headerTitle">📚 Eymen'in Kitaplığı</h1>
-        <p id="stepLabel">Bir kitap seç ve başla!</p>
+        <p id="stepLabel">Bir bölüm seç ve başla!</p>
       </div>
       <div class="score-pill">⭐ <span id="score">0</span></div>
     </div>
@@ -376,133 +410,49 @@
   </div>
 
   <script>
+    const synonymPairs = [
+      ["Siyah", "Kara"],
+      ["Beyaz", "Ak"],
+      ["Kırmızı", "Al"],
+      ["Okul", "Mektep"],
+      ["Öğretmen", "Muallim"],
+      ["Doktor", "Hekim"],
+      ["Hediye", "Armağan"],
+      ["Ev", "Konut"],
+      ["Yaşlı", "İhtiyar"],
+      ["Mutlu", "Sevinçli"],
+      ["Küçük", "Ufak"],
+      ["Büyük", "İri"],
+      ["Hızlı", "Çabuk"],
+      ["Cevap", "Yanıt"],
+      ["Soru", "Sual"],
+      ["Rüzgar", "Yel"],
+      ["Yıl", "Sene"],
+      ["Sonbahar", "Güz"],
+      ["Hikaye", "Öykü"],
+      ["Misafir", "Konuk"]
+    ];
+
     const books = {
       kedi: {
         title: "Kilerde Kedi Var",
         icon: "🐱",
         desc: "14 Soru • Şanslı kedinin hikayesi",
         questions: [
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Eser ve Ömer anneannelerinin evinde ne yerken şiddetli yağmur başladı?",
-            options: ["Çikolatalı pasta", "Kalp şeklinde kurabiye", "Elmalı kek", "Peynirli börek"],
-            answer: 1,
-            explain: "Kalp şeklindeki kurabiyelerini yerken şimşek çaktı ve yağmur başladı."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Anneanne çok neşeli ve hareketli, dede ise çok sakin biridir.",
-            answer: true,
-            explain: "Harika! Kitabın başında anneanne neşeli, dede ise sakin olarak anlatılıyor."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Yağmur yağınca bahçeye çıkamayan Ömer'i dedesi hangi oyunla sevindirdi?",
-            options: ["Satranç", "Saklambaç", "Kart oyunu", "Yapboz"],
-            answer: 0,
-            explain: "Dede hiç konuşmadan kalkıp satranç takımını çıkardı."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Satranç maçını bu kez kim kazandı?",
-            options: ["Dede", "Eser", "Ömer", "Anneanne"],
-            answer: 2,
-            explain: "Bu kez Ömer dedeyi yendi!"
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Kedi sesini kilerde ilk duyan kişi Ömer olmuştur.",
-            answer: false,
-            explain: "Yanlış! Reçel kavanozlarını raflara dizerken sesi ilk duyan kişi Eser'di."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Eser mis gibi ",
-            after: " dolu kavanozları kilere taşıyıp raflara yerleştirdi.",
-            words: ["reçel", "turşu", "bal", "zeytin"],
-            answer: "reçel",
-            explain: "Eser anneanneye yardım edip reçel kavanozlarını raflara yerleştirdi."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Dede ve çocuklar ıslanan kediyi nerede buldular?",
-            options: ["Çatı katında", "Kilerin penceresinde", "Arabanın altında", "Ağacın dalında"],
-            answer: 1,
-            explain: "Kedicik yağmurdan korunmak için kilerin penceresine sığınmıştı."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Dede dışarı çıkarken yağmurda ıslanmamak için lastik çizmelerini giydi.",
-            answer: true,
-            explain: "Doğru! Dede lastik çizmelerini, çocuklar da yağmurluklarını giydi."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Anneanne kedi için önceden bir ",
-            after: " hazırlamıştı.",
-            words: ["sepet", "minder", "beşik", "kutu"],
-            answer: "minder",
-            explain: "Kediyi havluyla kurulayıp anneannenin hazırladığı minderin üzerine koydular."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Kedi önüne konulan sütü içince ne yaptı?",
-            options: ["Dışarı kaçtı", "Esnedi", "Yüksek sesle havladı", "Minderi yırttı"],
-            answer: 1,
-            explain: "Tir tir titreyen kedicik sütü içince rahatlayıp esnedi."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Şans uyanınca ağzında bir ",
-            after: " ile odanın içinde koşmaya başladı.",
-            words: ["top", "yumak", "terlik", "kurabiye"],
-            answer: "yumak",
-            explain: "Şans oyun oynamayı çok sevdi, ağzında yumakla koştu."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Eser ve Ömer kedinin adını neden 'Şans' koydular?",
-            options: [
-              "Rengi sarı olduğu için",
-              "Hem onlara hem kendine şans getirsin diye",
-              "Çok hızlı koştuğu için",
-              "Dedenin en sevdiği isim olduğu için"
-            ],
-            answer: 1,
-            explain: "Ömer 'Hem bize hem kendine şans getirsin' diyerek bu adı beğendi."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Hikayenin sonunda anne ve baba eve gelince kediyi dışarı bıraktılar.",
-            answer: false,
-            explain: "Yanlış! Anne kediyi hemen kucağına aldı ve artık bir kedileri oldu."
-          },
-          {
-            type: "order",
-            badge: "Olayları Sıralayalım",
-            question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:",
-            items: [
-              "Dede ve Ömer evde satranç oynadılar.",
-              "Eser, kilerde 'Miyavvv!' sesini duydu.",
-              "Kilerin penceresine sığınmış ıslak kediyi buldular.",
-              "Eser ve Ömer kediye 'Şans' adını verdiler.",
-              "Anne ve baba eve gelince Şans ayaklarına dolandı."
-            ],
-            explain: "Doğru sıra: Satranç → Miyav sesi → Kediyi bulma → Şans adı → Anne babanın gelmesi."
-          }
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Eser ve Ömer anneannelerinin evinde ne yerken şiddetli yağmur başladı?", options: ["Çikolatalı pasta", "Kalp şeklinde kurabiye", "Elmalı kek", "Peynirli börek"], answer: 1, explain: "Kalp şeklindeki kurabiyelerini yerken şimşek çaktı ve yağmur başladı." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Anneanne çok neşeli ve hareketli, dede ise çok sakin biridir.", answer: true, explain: "Harika! Kitabın başında anneanne neşeli, dede ise sakin olarak anlatılıyor." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Yağmur yağınca bahçeye çıkamayan Ömer'i dedesi hangi oyunla sevindirdi?", options: ["Satranç", "Saklambaç", "Kart oyunu", "Yapboz"], answer: 0, explain: "Dede hiç konuşmadan kalkıp satranç takımını çıkardı." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Satranç maçını bu kez kim kazandı?", options: ["Dede", "Eser", "Ömer", "Anneanne"], answer: 2, explain: "Bu kez Ömer dedeyi yendi!" },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Kedi sesini kilerde ilk duyan kişi Ömer olmuştur.", answer: false, explain: "Yanlış! Reçel kavanozlarını raflara dizerken sesi ilk duyan kişi Eser'di." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Eser mis gibi ", after: " dolu kavanozları kilere taşıyıp raflara yerleştirdi.", words: ["reçel", "turşu", "bal", "zeytin"], answer: "reçel", explain: "Eser anneanneye yardım edip reçel kavanozlarını raflara yerleştirdi." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Dede ve çocuklar ıslanan kediyi nerede buldular?", options: ["Çatı katında", "Kilerin penceresinde", "Arabanın altında", "Ağacın dalında"], answer: 1, explain: "Kedicik yağmurdan korunmak için kilerin penceresine sığınmıştı." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Dede dışarı çıkarken yağmurda ıslanmamak için lastik çizmelerini giydi.", answer: true, explain: "Doğru! Dede lastik çizmelerini, çocuklar da yağmurluklarını giydi." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Anneanne kedi için önceden bir ", after: " hazırlamıştı.", words: ["sepet", "minder", "beşik", "kutu"], answer: "minder", explain: "Kediyi havluyla kurulayıp anneannenin hazırladığı minderin üzerine koydular." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Kedi önüne konulan sütü içince ne yaptı?", options: ["Dışarı kaçtı", "Esnedi", "Yüksek sesle havladı", "Minderi yırttı"], answer: 1, explain: "Tir tir titreyen kedicik sütü içince rahatlayıp esnedi." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Şans uyanınca ağzında bir ", after: " ile odanın içinde koşmaya başladı.", words: ["top", "yumak", "terlik", "kurabiye"], answer: "yumak", explain: "Şans oyun oynamayı çok sevdi, ağzında yumakla koştu." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Eser ve Ömer kedinin adını neden 'Şans' koydular?", options: ["Rengi sarı olduğu için", "Hem onlara hem kendine şans getirsin diye", "Çok hızlı koştuğu için", "Dedenin en sevdiği isim olduğu için"], answer: 1, explain: "Ömer 'Hem bize hem kendine şans getirsin' diyerek bu adı beğendi." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Hikayenin sonunda anne ve baba eve gelince kediyi dışarı bıraktılar.", answer: false, explain: "Yanlış! Anne kediyi hemen kucağına aldı ve artık bir kedileri oldu." },
+          { type: "order", badge: "Olayları Sıralayalım", question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:", items: ["Dede ve Ömer evde satranç oynadılar.", "Eser, kilerde 'Miyavvv!' sesini duydu.", "Kilerin penceresine sığınmış ıslak kediyi buldular.", "Eser ve Ömer kediye 'Şans' adını verdiler.", "Anne ve baba eve gelince Şans ayaklarına dolandı."], explain: "Doğru sıra: Satranç → Miyav sesi → Kediyi bulma → Şans adı → Anne babanın gelmesi." }
         ]
       },
       emircan: {
@@ -510,123 +460,42 @@
         icon: "☁️",
         desc: "14 Soru • Yağmur bulutu ile yolculuk",
         questions: [
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Okul sona erince Emircan tatil için kimin yanına, nereye gitti?",
-            options: ["Teyzesinin yanına şehre", "Dedesinin yanına köye", "Amcasının yanına denize", "Dayısının yanına dağa"],
-            answer: 1,
-            explain: "Emircan tatilde dedesinin yanına köye gitti."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Emircan köyde sabahları kimin sesiyle uyanıp, hangi köpekle oynuyordu?",
-            options: ["Horoz sesiyle - Gümüş", "Kuş sesiyle - Karabaş", "Kedi sesiyle - Pamuk", "Köpek sesiyle - Fındık"],
-            answer: 0,
-            explain: "Sabahları horozun sesiyle uyanıp köpekleri Gümüş ile oynuyordu."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Emircan ve dedesi bazen birlikte fındık bahçelerinde dolaşıyorlardı.",
-            answer: true,
-            explain: "Doğru! Dedesiyle birlikte fındık bahçelerinde geziyorlardı."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Akşam televizyon haberlerinde neyin çok azaldığı söyleniyordu?",
-            options: ["Ormanlardaki ağaçların", "Barajların suyunun", "Gökyüzündeki yıldızların", "Köydeki evlerin"],
-            answer: 1,
-            explain: "Haberlerde barajların suyunun çok azaldığı söyleniyordu."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Dedesine göre suyumuzu boşa harcamamak için ",
-            after: " kadar su tüketmeliyiz.",
-            words: ["ihtiyacımız", "istediğimiz", "bulduğumuz", "fazlası"],
-            answer: "ihtiyacımız",
-            explain: "Dedesi: 'İhtiyacımız kadar su tüketmeliyiz, muslukları açık bırakmamalıyız.' dedi."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Emircan yatağına yattığında kendisini bir anda nerede buldu?",
-            options: ["Dev bir geminin içinde", "Gri bir bulutun üzerinde", "Kuşun kanadında", "Uçan bir halının üstünde"],
-            answer: 1,
-            explain: "Kendisini bir anda gri bir yağmur bulutunun üzerinde gökyüzüne yükselirken buldu."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Yağmur bulutu, çok üşüyünce kar olup yağdığını söyledi.",
-            answer: true,
-            explain: "Doğru! 'Biraz üşüyünce damlacık olurum, çok üşürsem kar olur yağarım.' dedi."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Çiçeklerin renk renk açtığı 'Mutlu İnsanlar Ülkesi'nde insanlar suyu nasıl kullanıyordu?",
-            options: ["Muslukları açık bırakıyordu", "Sadece ihtiyacı kadarını kullanıyordu", "Suları kirletiyordu", "Hiç su içmiyordu"],
-            answer: 1,
-            explain: "Orada kimse suyu boşa harcamıyor, herkes ihtiyacı kadar kullanıyordu."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Bulut, bitkilerin olmadığı ve hayvanların zayıf olduğu ülkeye gelince korkudan ",
-            after: " başladı.",
-            words: ["gülmeye", "titremeye", "şarkı söylemeye", "uyumaya"],
-            answer: "titremeye",
-            explain: "İnsanlar suyu boşa harcayıp çevreyi kirlettikleri için bulut korkudan titremeye başladı."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Buluttan su damladıkça ve güneşin etkisiyle buluta ne oldu?",
-            options: ["Daha da büyüdü", "Küçüldü ve kayboluverdi", "Rengi kırmızı oldu", "Buz tuttu"],
-            answer: 1,
-            explain: "Su damladıkça bulut küçüldü ve güneşin etkisiyle ortadan kayboldu."
-          },
-          {
-            type: "mcq",
-            badge: "Çoktan Seçmeli",
-            question: "Emircan hızla düşerken onu kim yakalayıp kurtardı?",
-            options: ["Bir leylek", "Bir kartal", "Bir uçak", "Dedesi"],
-            answer: 1,
-            explain: "Bir kartal Emircan'ı kaptığı gibi oradan uzaklaştırıp kurtardı."
-          },
-          {
-            type: "tf",
-            badge: "Doğru / Yanlış",
-            question: "Kartal, Emircan'a suyu dikkatli kullandığı için teşekkür etti.",
-            answer: true,
-            explain: "Doğru! Kartal 'Asıl biz sana teşekkür ederiz, suyu boş yere harcamıyorsun.' dedi."
-          },
-          {
-            type: "fill",
-            badge: "Boşluk Doldurma",
-            before: "Sabah olduğunda Emircan, köpekleri ",
-            after: " havlamasını duyarak uyandı.",
-            words: ["Gümüş'ün", "Şans'ın", "Pamuk'un", "Duman'ın"],
-            answer: "Gümüş'ün",
-            explain: "Emircan Gümüş'ün havlamasıyla uyandı ve rüyasını dedesine anlattı."
-          },
-          {
-            type: "order",
-            badge: "Olayları Sıralayalım",
-            question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:",
-            items: [
-              "Dedesi ile barajlardaki suyun azaldığı haberini izlediler.",
-              "Emircan gri bir yağmur bulutunun üzerine çıktı.",
-              "Mutlu İnsanlar Ülkesi'ni ve kirli ülkeyi gezdiler.",
-              "Bulut kaybolunca düşen Emircan'ı bir kartal kurtardı.",
-              "Gümüş'ün havlamasıyla uyanıp rüyasını dedesine anlattı."
-            ],
-            explain: "Doğru sıra: Haber → Bulut → Ülkeler → Kartal → Uyanış."
-          }
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Okul sona erince Emircan tatil için kimin yanına, nereye gitti?", options: ["Teyzesinin yanına şehre", "Dedesinin yanına köye", "Amcasının yanına denize", "Dayısının yanına dağa"], answer: 1, explain: "Emircan tatilde dedesinin yanına köye gitti." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Emircan köyde sabahları kimin sesiyle uyanıp, hangi köpekle oynuyordu?", options: ["Horoz sesiyle - Gümüş", "Kuş sesiyle - Karabaş", "Kedi sesiyle - Pamuk", "Köpek sesiyle - Fındık"], answer: 0, explain: "Sabahları horozun sesiyle uyanıp köpekleri Gümüş ile oynuyordu." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Emircan ve dedesi bazen birlikte fındık bahçelerinde dolaşıyorlardı.", answer: true, explain: "Doğru! Dedesiyle birlikte fındık bahçelerinde geziyorlardı." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Akşam televizyon haberlerinde neyin çok azaldığı söyleniyordu?", options: ["Ormanlardaki ağaçların", "Barajların suyunun", "Gökyüzündeki yıldızların", "Köydeki evlerin"], answer: 1, explain: "Haberlerde barajların suyunun çok azaldığı söyleniyordu." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Dedesine göre suyumuzu boşa harcamamak için ", after: " kadar su tüketmeliyiz.", words: ["ihtiyacımız", "istediğimiz", "bulduğumuz", "fazlası"], answer: "ihtiyacımız", explain: "Dedesi: 'İhtiyacımız kadar su tüketmeliyiz, muslukları açık bırakmamalıyız.' dedi." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Emircan yatağına yattığında kendisini bir anda nerede buldu?", options: ["Dev bir geminin içinde", "Gri bir bulutun üzerinde", "Kuşun kanadında", "Uçan bir halının üstünde"], answer: 1, explain: "Kendisini bir anda gri bir yağmur bulutunun üzerinde gökyüzüne yükselirken buldu." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Yağmur bulutu, çok üşüyünce kar olup yağdığını söyledi.", answer: true, explain: "Doğru! 'Biraz üşüyünce damlacık olurum, çok üşürsem kar olur yağarım.' dedi." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Çiçeklerin renk renk açtığı 'Mutlu İnsanlar Ülkesi'nde insanlar suyu nasıl kullanıyordu?", options: ["Muslukları açık bırakıyordu", "Sadece ihtiyacı kadarını kullanıyordu", "Suları kirletiyordu", "Hiç su içmiyordu"], answer: 1, explain: "Orada kimse suyu boşa harcamıyor, herkes ihtiyacı kadar kullanıyordu." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Bulut, bitkilerin olmadığı ve hayvanların zayıf olduğu ülkeye gelince korkudan ", after: " başladı.", words: ["gülmeye", "titremeye", "şarkı söylemeye", "uyumaya"], answer: "titremeye", explain: "İnsanlar suyu boşa harcayıp çevreyi kirlettikleri için bulut korkudan titremeye başladı." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Buluttan su damladıkça ve güneşin etkisiyle buluta ne oldu?", options: ["Daha da büyüdü", "Küçüldü ve kayboluverdi", "Rengi kırmızı oldu", "Buz tuttu"], answer: 1, explain: "Su damladıkça bulut küçüldü ve güneşin etkisiyle ortadan kayboldu." },
+          { type: "mcq", badge: "Çoktan Seçmeli", question: "Emircan hızla düşerken onu kim yakalayıp kurtardı?", options: ["Bir leylek", "Bir kartal", "Bir uçak", "Dedesi"], answer: 1, explain: "Bir kartal Emircan'ı kaptığı gibi oradan uzaklaştırıp kurtardı." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "Kartal, Emircan'a suyu dikkatli kullandığı için teşekkür etti.", answer: true, explain: "Doğru! Kartal 'Asıl biz sana teşekkür ederiz, suyu boş yere harcamıyorsun.' dedi." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Sabah olduğunda Emircan, köpekleri ", after: " havlamasını duyarak uyandı.", words: ["Gümüş'ün", "Şans'ın", "Pamuk'un", "Duman'ın"], answer: "Gümüş'ün", explain: "Emircan Gümüş'ün havlamasıyla uyandı ve rüyasını dedesine anlattı." },
+          { type: "order", badge: "Olayları Sıralayalım", question: "Olayları gerçekleşme sırasına göre 1'den 5'e kadar dokunarak sırala:", items: ["Dedesi ile barajlardaki suyun azaldığı haberini izlediler.", "Emircan gri bir yağmur bulutunun üzerine çıktı.", "Mutlu İnsanlar Ülkesi'ni ve kirli ülkeyi gezdiler.", "Bulut kaybolunca düşen Emircan'ı bir kartal kurtardı.", "Gümüş'ün havlamasıyla uyanıp rüyasını dedesine anlattı."], explain: "Doğru sıra: Haber → Bulut → Ülkeler → Kartal → Uyanış." }
+        ]
+      },
+      esAnlam: {
+        title: "Eş Anlamlı Kelimeler",
+        icon: "🔄",
+        desc: "20 Örnek + 15 Soruluk Etkinlik",
+        questions: [
+          { type: "mcq", badge: "Eş Anlam", question: "'Siyah' kelimesinin eş anlamlısı hangisidir?", options: ["Ak", "Kara", "Al", "Sarı"], answer: 1, explain: "Siyah ve kara aynı anlama gelir." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Hediye' kelimesinin eş anlamlısı hangisidir?", options: ["Armağan", "Misafir", "Mektep", "Yanıt"], answer: 0, explain: "Hediye kelimesinin eş anlamlısı armağandır." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "'Beyaz' ile 'Ak' kelimeleri eş anlamlıdır.", answer: true, explain: "Doğru! Beyaz = Ak." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "'Doktor' kelimesinin eş anlamlısı ", after: " kelimesidir.", words: ["hekim", "konuk", "ihtiyar", "öykü"], answer: "hekim", explain: "Doktor ve hekim aynı anlamda kullanılır." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Okul' kelimesinin eş anlamlısı hangisidir?", options: ["Konut", "Mektep", "Yel", "Sene"], answer: 1, explain: "Okul = Mektep." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "'Küçük' ile 'İri' kelimeleri eş anlamlıdır.", answer: false, explain: "Yanlış! Küçük = Ufak, Büyük = İri." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Misafir' kelimesinin eş anlamlısı hangisidir?", options: ["Konuk", "Muallim", "Hekim", "Al"], answer: 0, explain: "Misafir = Konuk." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "'Sonbahar' mevsiminin diğer adı (eş anlamlısı) ", after: " mevsimidir.", words: ["güz", "yel", "sene", "ufak"], answer: "güz", explain: "Sonbahar = Güz." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Cevap' kelimesinin eş anlamlısı hangisidir?", options: ["Sual", "Yanıt", "Öykü", "Çabuk"], answer: 1, explain: "Cevap = Yanıt." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "'Yaşlı' ve 'İhtiyar' kelimeleri eş anlamlıdır.", answer: true, explain: "Doğru! Yaşlı = İhtiyar." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Hikaye' kelimesinin eş anlamlısı hangisidir?", options: ["Öykü", "Konut", "Armağan", "Sual"], answer: 0, explain: "Hikaye = Öykü." },
+          { type: "fill", badge: "Boşluk Doldurma", before: "Bahçede ", after: " (hızlı) koşan çocuklar çok eğlendi.", words: ["çabuk", "kara", "ak", "ihtiyar"], answer: "çabuk", explain: "Hızlı = Çabuk." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Kırmızı' kelimesinin eş anlamlısı hangisidir?", options: ["Al", "Ak", "Kara", "Güz"], answer: 0, explain: "Kırmızı = Al (Örnek: Al bayrak)." },
+          { type: "tf", badge: "Doğru / Yanlış", question: "'Yıl' kelimesinin eş anlamlısı 'Sene'dir.", answer: true, explain: "Doğru! Yıl = Sene." },
+          { type: "mcq", badge: "Eş Anlam", question: "'Ev' kelimesinin eş anlamlısı hangisidir?", options: ["Mektep", "Konut", "Yel", "Hekim"], answer: 1, explain: "Ev = Konut." }
         ]
       }
     };
@@ -671,7 +540,7 @@
     }
 
     function launchConfetti() {
-      const colors = ["#ff6b35", "#2ec4b6", "#ffbf69", "#e63946", "#457b9d"];
+      const colors = ["#ff6b35", "#2ec4b6", "#ffbf69", "#e63946", "#7209b7"];
       for (let i = 0; i < 36; i++) {
         const el = document.createElement("div");
         el.className = "confetti-piece";
@@ -688,7 +557,7 @@
       scoreEl.textContent = score;
       if (!currentBookKey) {
         headerTitle.textContent = "📚 Eymen'in Kitaplığı";
-        stepLabel.textContent = "Bir kitap seç ve başla!";
+        stepLabel.textContent = "Bir bölüm seç ve başla!";
         progressBar.style.width = "0%";
         return;
       }
@@ -698,7 +567,7 @@
         stepLabel.textContent = "Hazır mısın?";
         progressBar.style.width = "0%";
       } else if (index >= book.questions.length) {
-        stepLabel.textContent = "Oyun Bitti! 🎉";
+        stepLabel.textContent = "Tamamlandı! 🎉";
         progressBar.style.width = "100%";
       } else {
         stepLabel.textContent = `Soru ${index + 1} / ${book.questions.length}`;
@@ -714,12 +583,12 @@
         <div class="center">
           <div class="hero-emoji">📚✨</div>
           <span class="badge">Hoş Geldin ${playerName}</span>
-          <h2 style="margin:6px 0 8px;">Hangi kitabı çözelim?</h2>
-          <p style="color:#6c757d; margin-bottom:14px;">Okuduğun kitabı seç, soruları bilip yıldızları topla!</p>
+          <h2 style="margin:6px 0 8px;">Bugün ne çalışalım?</h2>
+          <p style="color:#6c757d; margin-bottom:14px;">Kitap seç ya da eş anlamlı kelimelere çalış!</p>
         </div>
         <div class="book-grid">
           ${Object.entries(books).map(([key, b]) => `
-            <div class="book-card" onclick="selectBook('${key}')">
+            <div class="book-card ${key === 'esAnlam' ? 'syn-card' : ''}" onclick="selectBook('${key}')">
               <div class="book-icon">${b.icon}</div>
               <div class="book-info">
                 <h3>${b.title}</h3>
@@ -735,7 +604,34 @@
       currentBookKey = key;
       index = -1;
       score = 0;
-      renderStart();
+      if (key === "esAnlam") {
+        renderSynonymExamples();
+      } else {
+        renderStart();
+      }
+    }
+
+    function renderSynonymExamples() {
+      updateHeader();
+      stepLabel.textContent = "Örnek Kelime Kartları";
+      screen.innerHTML = `
+        <div class="center">
+          <span class="badge purple">Eş Anlamlı Kelimeler</span>
+          <h2 style="margin:4px 0 6px;">📖 Örnekleri İncele</h2>
+          <p class="small-note">Yazılışları farklı ama <strong>anlamları aynı</strong> olan kelimelerdir. Kartlara dokunarak çalış!</p>
+        </div>
+        <div class="syn-grid">
+          ${synonymPairs.map(([w1, w2]) => `
+            <div class="syn-item" onclick="this.classList.toggle('active'); playTone('ok');">
+              <div class="w1">${w1}</div>
+              <div class="arrow">⬇️ eş anlamlısı ⬇️</div>
+              <div class="w2">${w2}</div>
+            </div>
+          `).join("")}
+        </div>
+        <button class="btn btn-primary" onclick="renderStart()">🎮 Etkinliğe Geç (15 Soru)</button>
+        <button class="btn btn-ghost" onclick="renderLibrary()">⬅️ Kitaplığa Dön</button>
+      `;
     }
 
     function renderStart() {
@@ -744,13 +640,14 @@
       screen.innerHTML = `
         <div class="center">
           <div class="hero-emoji">${book.icon}</div>
-          <span class="badge">İnteraktif Hikaye Testi</span>
+          <span class="badge ${currentBookKey === 'esAnlam' ? 'purple' : ''}">İnteraktif Test</span>
           <h2 style="margin:6px 0 10px;">${book.title}</h2>
           <p style="color:#6c757d; line-height:1.5; margin-bottom:18px;">
-            Hikayeyi güzelce okuduğuna göre <strong>${book.questions.length} soruluk</strong> eğlenceli oyunumuzla yıldızları toplamaya hazır mısın?
+            <strong>${book.questions.length} soruluk</strong> eğlenceli etkinlikle yıldızları toplamaya hazır mısın?
           </p>
           <input id="playerInput" class="input-name" value="${playerName}" placeholder="Adını yaz..." />
           <button class="btn btn-primary" onclick="startGame()">Oyuna Başla 🚀</button>
+          ${currentBookKey === 'esAnlam' ? `<button class="btn btn-purple" onclick="renderSynonymExamples()">📖 Örneklere Tekrar Bak</button>` : ''}
           <button class="btn btn-ghost" onclick="renderLibrary()">⬅️ Kitaplığa Dön</button>
         </div>
       `;
@@ -799,7 +696,7 @@
       const book = books[currentBookKey];
       const q = book.questions[index];
 
-      let bodyHtml = `<span class="badge">${q.badge}</span><div class="question-text">${q.question || ""}</div>`;
+      let bodyHtml = `<span class="badge ${currentBookKey === 'esAnlam' ? 'purple' : ''}">${q.badge}</span><div class="question-text">${q.question || ""}</div>`;
 
       if (q.type === "mcq") {
         bodyHtml += `<div class="options">` + q.options.map((opt, i) => `
@@ -932,14 +829,14 @@
       const maxScore = totalQ * 10;
       const ratio = score / maxScore;
       let stars = "⭐⭐⭐";
-      let msg = "Sen gerçek bir Süper Okuyucusun!";
-      if (ratio < 0.85) { stars = "⭐⭐"; msg = "Çok iyi iş çıkardın, harika okudun!"; }
+      let msg = "Sen gerçek bir Şampiyonsun!";
+      if (ratio < 0.85) { stars = "⭐⭐"; msg = "Çok iyi iş çıkardın!"; }
       if (ratio < 0.5) { stars = "⭐"; msg = "Güzel denemeydi, tekrar oynayarak tüm yıldızları toplayabilirsin!"; }
 
       const today = new Date().toLocaleDateString("tr-TR");
       let waText = `Merhaba Öğretmenim,\n\n`;
       waText += `Öğrenci: ${playerName}\n`;
-      waText += `Kitap: ${book.title}\n`;
+      waText += `Etkinlik: ${book.title}\n`;
       waText += `Tarih: ${today}\n`;
       waText += `Sonuç: ${correctQ} / ${totalQ} Doğru (${score} Puan)\n`;
       if (wrongList.length === 0) {
@@ -964,7 +861,7 @@
           </div>
           <a href="${waUrl}" target="_blank" class="btn btn-whatsapp">📲 Öğretmene Gönder (WhatsApp)</a>
           <button class="btn btn-primary" onclick="startGame()">Tekrar Oyna 🔁</button>
-          <button class="btn btn-secondary" onclick="renderLibrary()">📚 Diğer Kitabı Seç</button>
+          <button class="btn btn-secondary" onclick="renderLibrary()">📚 Ana Menüye Dön</button>
         </div>
       `;
     }
