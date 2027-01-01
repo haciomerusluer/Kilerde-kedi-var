@@ -13,6 +13,7 @@
       --whatsapp-dark: #1da851;
       --accent: #ffbf69;
       --purple: #7209b7;
+      --blue: #3a86ff;
       --bg: #fff8f0;
       --card: #ffffff;
       --text: #2b2d42;
@@ -126,10 +127,8 @@
       transform: translateY(-2px);
     }
 
-    .book-card.syn-card {
-      background: #f3e8ff;
-      border-color: #d8b4fe;
-    }
+    .book-card.syn-card { background: #f3e8ff; border-color: #d8b4fe; }
+    .book-card.flash-card { background: #e8f1ff; border-color: #a9cbff; }
 
     .book-icon {
       font-size: 2.5rem;
@@ -163,10 +162,8 @@
       letter-spacing: 0.4px;
     }
 
-    .badge.purple {
-      background: #f3e8ff;
-      color: var(--purple);
-    }
+    .badge.purple { background: #f3e8ff; color: var(--purple); }
+    .badge.blue { background: #e8f1ff; color: var(--blue); }
 
     .question-text { font-size: 1.15rem; font-weight: 700; line-height: 1.45; margin: 8px 0 18px; }
 
@@ -190,13 +187,8 @@
     }
 
     .btn-primary:hover { background: var(--primary-dark); }
-
-    .btn-purple {
-      background: var(--purple);
-      color: #fff;
-      margin-top: 10px;
-    }
-
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; margin-top: 10px; }
     .btn-whatsapp {
       background: var(--whatsapp);
       color: #fff;
@@ -205,10 +197,94 @@
       text-decoration: none;
       display: inline-block;
     }
-
     .btn-whatsapp:hover { background: var(--whatsapp-dark); }
     .btn-secondary { background: var(--secondary); color: #fff; margin-top: 10px; }
     .btn-ghost { background: #edf2f4; color: var(--text); margin-top: 10px; }
+
+    /* Tıkla-Gör Görselli Kart Stilleri */
+    .reveal-stage {
+      background: linear-gradient(145deg, #f8fbff, #eef5ff);
+      border: 3px dashed #8bb8ff;
+      border-radius: 22px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      margin: 10px 0 16px;
+      transition: all 0.25s ease;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .reveal-stage.revealed {
+      background: linear-gradient(145deg, #ecfdf5, #d1fae5);
+      border: 3px solid var(--success);
+    }
+
+    .reveal-emoji {
+      font-size: 5rem;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+    }
+
+    .reveal-word {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--text);
+      margin: 0;
+      letter-spacing: 0.5px;
+    }
+
+    .reveal-hint {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .reveal-answer-box {
+      margin-top: 18px;
+      padding: 12px 22px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 2px solid var(--success);
+      animation: popIn 0.25s ease;
+    }
+
+    .reveal-answer-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--success);
+      letter-spacing: 0.5px;
+    }
+
+    .reveal-answer-word {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #155724;
+      margin-top: 2px;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .flash-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
 
     .options { display: grid; gap: 10px; }
 
@@ -297,12 +373,7 @@
       transition: all 0.2s ease;
     }
 
-    .syn-item.active {
-      background: #e0fbfc;
-      border-color: var(--secondary);
-      transform: scale(1.02);
-    }
-
+    .syn-item.active { background: #e0fbfc; border-color: var(--secondary); transform: scale(1.02); }
     .syn-item .w1 { font-weight: 800; font-size: 1rem; color: var(--text); }
     .syn-item .arrow { font-size: 0.85rem; color: var(--purple); margin: 2px 0; }
     .syn-item .w2 { font-weight: 700; font-size: 0.98rem; color: var(--primary); }
@@ -410,27 +481,61 @@
   </div>
 
   <script>
+    // Videodan derlenen görselli "Tıkla-Gör" Eş Anlamlı Kelime Kartları
+    const visualFlashcards = [
+      { word: "Al", answer: "Kırmızı", emoji: "🍎" },
+      { word: "Baş", answer: "Kafa", emoji: "🗣️" },
+      { word: "Barış", answer: "Sulh", emoji: "🕊️" },
+      { word: "Beyaz", answer: "Ak", emoji: "☁️" },
+      { word: "Bina", answer: "Yapı", emoji: "🏢" },
+      { word: "Cevap", answer: "Yanıt", emoji: "💬" },
+      { word: "Cümle", answer: "Tümce", emoji: "📝" },
+      { word: "Deprem", answer: "Zelzele", emoji: "🏚️" },
+      { word: "Dilek", answer: "İstek", emoji: "🌠" },
+      { word: "Doktor", answer: "Hekim", emoji: "👨‍⚕️" },
+      { word: "Düş", answer: "Rüya", emoji: "💭" },
+      { word: "Ev", answer: "Konut", emoji: "🏠" },
+      { word: "Faydalı", answer: "Yararlı", emoji: "✅" },
+      { word: "Fakir", answer: "Yoksul", emoji: "🪙" },
+      { word: "Fazla", answer: "Çok", emoji: "➕" },
+      { word: "Görev", answer: "Vazife", emoji: "📋" },
+      { word: "Güçlü", answer: "Kuvvetli", emoji: "💪" },
+      { word: "Güz", answer: "Sonbahar", emoji: "🍂" },
+      { word: "Hızlı", answer: "Süratli", emoji: "🏎️" },
+      { word: "Hatıra", answer: "Anı", emoji: "📸" },
+      { word: "Hediye", answer: "Armağan", emoji: "🎁" },
+      { word: "Hür", answer: "Özgür", emoji: "🦅" },
+      { word: "Islak", answer: "Yaş", emoji: "💧" },
+      { word: "İlk", answer: "Birinci", emoji: "🥇" },
+      { word: "İsim", answer: "Ad", emoji: "🏷️" },
+      { word: "Kalp", answer: "Yürek", emoji: "❤️" },
+      { word: "Kirli", answer: "Pis", emoji: "🧦" },
+      { word: "Kolay", answer: "Basit", emoji: "👌" },
+      { word: "Misafir", answer: "Konuk", emoji: "🤝" },
+      { word: "Mutlu", answer: "Mesut", emoji: "😄" },
+      { word: "Nehir", answer: "Irmak", emoji: "🏞️" },
+      { word: "Neşe", answer: "Sevinç", emoji: "🎉" },
+      { word: "Okul", answer: "Mektep", emoji: "🏫" },
+      { word: "Rüzgar", answer: "Yel", emoji: "💨" },
+      { word: "Sene", answer: "Yıl", emoji: "📅" },
+      { word: "Sınav", answer: "İmtihan", emoji: "📄" },
+      { word: "Sınıf", answer: "Derslik", emoji: "🧑‍🏫" },
+      { word: "Sözcük", answer: "Kelime", emoji: "🔤" },
+      { word: "Şair", answer: "Ozan", emoji: "✒️" },
+      { word: "Tüm", answer: "Bütün", emoji: "🌍" },
+      { word: "Ufak", answer: "Küçük", emoji: "🐜" },
+      { word: "Vakit", answer: "Zaman", emoji: "⏰" },
+      { word: "Yaşlı", answer: "İhtiyar", emoji: "👴" },
+      { word: "Zıt", answer: "Karşıt", emoji: "↔️" },
+      { word: "Zor", answer: "Güç", emoji: "🧩" }
+    ];
+
     const synonymPairs = [
-      ["Siyah", "Kara"],
-      ["Beyaz", "Ak"],
-      ["Kırmızı", "Al"],
-      ["Okul", "Mektep"],
-      ["Öğretmen", "Muallim"],
-      ["Doktor", "Hekim"],
-      ["Hediye", "Armağan"],
-      ["Ev", "Konut"],
-      ["Yaşlı", "İhtiyar"],
-      ["Mutlu", "Sevinçli"],
-      ["Küçük", "Ufak"],
-      ["Büyük", "İri"],
-      ["Hızlı", "Çabuk"],
-      ["Cevap", "Yanıt"],
-      ["Soru", "Sual"],
-      ["Rüzgar", "Yel"],
-      ["Yıl", "Sene"],
-      ["Sonbahar", "Güz"],
-      ["Hikaye", "Öykü"],
-      ["Misafir", "Konuk"]
+      ["Siyah", "Kara"], ["Beyaz", "Ak"], ["Kırmızı", "Al"], ["Okul", "Mektep"],
+      ["Öğretmen", "Muallim"], ["Doktor", "Hekim"], ["Hediye", "Armağan"], ["Ev", "Konut"],
+      ["Yaşlı", "İhtiyar"], ["Mutlu", "Sevinçli"], ["Küçük", "Ufak"], ["Büyük", "İri"],
+      ["Hızlı", "Çabuk"], ["Cevap", "Yanıt"], ["Soru", "Sual"], ["Rüzgar", "Yel"],
+      ["Yıl", "Sene"], ["Sonbahar", "Güz"], ["Hikaye", "Öykü"], ["Misafir", "Konuk"]
     ];
 
     const books = {
@@ -508,6 +613,11 @@
     let pickedOrder = [];
     let wrongList = [];
 
+    // Görselli Tıkla-Gör Kart değişkenleri
+    let flashList = [...visualFlashcards];
+    let flashIndex = 0;
+    let flashRevealed = false;
+
     const screen = document.getElementById("screen");
     const headerTitle = document.getElementById("headerTitle");
     const scoreEl = document.getElementById("score");
@@ -528,6 +638,12 @@
           gain.gain.setValueAtTime(0.12, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
           osc.start(); osc.stop(ctx.currentTime + 0.45);
+        } else if (type === "pop") {
+          osc.frequency.setValueAtTime(440, ctx.currentTime);
+          osc.frequency.setValueAtTime(660, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+          osc.start(); osc.stop(ctx.currentTime + 0.22);
         } else {
           osc.type = "triangle";
           osc.frequency.setValueAtTime(240, ctx.currentTime);
@@ -561,6 +677,12 @@
         progressBar.style.width = "0%";
         return;
       }
+      if (currentBookKey === "flash") {
+        headerTitle.textContent = "🎬 Tıkla-Gör Eş Anlam";
+        stepLabel.textContent = `Kart ${flashIndex + 1} / ${flashList.length}`;
+        progressBar.style.width = `${Math.round(((flashIndex + 1) / flashList.length) * 100)}%`;
+        return;
+      }
       const book = books[currentBookKey];
       headerTitle.textContent = `${book.icon} ${book.title}`;
       if (index < 0) {
@@ -587,6 +709,13 @@
           <p style="color:#6c757d; margin-bottom:14px;">Kitap seç ya da eş anlamlı kelimelere çalış!</p>
         </div>
         <div class="book-grid">
+          <div class="book-card flash-card" onclick="openFlashcards()">
+            <div class="book-icon">🎬</div>
+            <div class="book-info">
+              <h3>Görselli Eş Anlam (Tıkla-Gör)</h3>
+              <p>${visualFlashcards.length} Kart • Önce resim+kelime, tıkla cevap gelsin!</p>
+            </div>
+          </div>
           ${Object.entries(books).map(([key, b]) => `
             <div class="book-card ${key === 'esAnlam' ? 'syn-card' : ''}" onclick="selectBook('${key}')">
               <div class="book-icon">${b.icon}</div>
@@ -600,15 +729,76 @@
       `;
     }
 
+    // === YENİ MODÜL: GÖRSELLİ TIKLA-GÖR KARTLAR ===
+    function openFlashcards() {
+      currentBookKey = "flash";
+      flashIndex = 0;
+      flashRevealed = false;
+      renderFlashcard();
+    }
+
+    function toggleFlashAnswer() {
+      flashRevealed = !flashRevealed;
+      playTone("pop");
+      renderFlashcard();
+    }
+
+    function prevFlash() {
+      flashIndex = (flashIndex - 1 + flashList.length) % flashList.length;
+      flashRevealed = false;
+      renderFlashcard();
+    }
+
+    function nextFlash() {
+      flashIndex = (flashIndex + 1) % flashList.length;
+      flashRevealed = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlash() {
+      flashList = [...flashList].sort(() => Math.random() - 0.5);
+      flashIndex = 0;
+      flashRevealed = false;
+      playTone("ok");
+      renderFlashcard();
+    }
+
+    function renderFlashcard() {
+      updateHeader();
+      const item = flashList[flashIndex];
+      screen.innerHTML = `
+        <div class="center">
+          <span class="badge blue">Görselli Kart ${flashIndex + 1} / ${flashList.length}</span>
+        </div>
+        <div class="reveal-stage ${flashRevealed ? 'revealed' : ''}" onclick="toggleFlashAnswer()">
+          <div class="reveal-emoji">${item.emoji}</div>
+          <div class="reveal-word">${item.word}</div>
+          ${flashRevealed
+            ? `<div class="reveal-answer-box">
+                 <div class="reveal-answer-label">Eş Anlamlısı</div>
+                 <div class="reveal-answer-word">${item.answer}</div>
+               </div>`
+            : `<div class="reveal-hint">👆 Cevabı görmek için tıkla!</div>`
+          }
+        </div>
+        <button class="btn ${flashRevealed ? 'btn-primary' : 'btn-blue'}" onclick="${flashRevealed ? 'nextFlash()' : 'toggleFlashAnswer()'}">
+          ${flashRevealed ? 'Sonraki Kelime ➡️' : '👀 Cevabı Göster'}
+        </button>
+        <div class="flash-controls">
+          <button class="btn btn-ghost" style="margin-top:0;" onclick="prevFlash()">⬅️ Önceki</button>
+          <button class="btn btn-ghost" style="margin-top:0;" onclick="shuffleFlash()">🔀 Karıştır</button>
+        </div>
+        <button class="btn btn-purple" onclick="selectBook('esAnlam'); renderStart();">🎮 15 Soruluk Teste Geç</button>
+        <button class="btn btn-secondary" onclick="renderLibrary()">📚 Ana Menüye Dön</button>
+      `;
+    }
+
     function selectBook(key) {
       currentBookKey = key;
       index = -1;
       score = 0;
-      if (key === "esAnlam") {
-        renderSynonymExamples();
-      } else {
-        renderStart();
-      }
+      if (key === "esAnlam") renderSynonymExamples();
+      else renderStart();
     }
 
     function renderSynonymExamples() {
@@ -682,11 +872,8 @@
     function nextQuestion() {
       const book = books[currentBookKey];
       index++;
-      if (index >= book.questions.length) {
-        renderFinish();
-      } else {
-        renderQuestion();
-      }
+      if (index >= book.questions.length) renderFinish();
+      else renderQuestion();
     }
 
     function renderQuestion() {
@@ -839,11 +1026,8 @@
       waText += `Etkinlik: ${book.title}\n`;
       waText += `Tarih: ${today}\n`;
       waText += `Sonuç: ${correctQ} / ${totalQ} Doğru (${score} Puan)\n`;
-      if (wrongList.length === 0) {
-        waText += `\nTüm soruları doğru cevapladı! 🎉`;
-      } else {
-        waText += `\nTekrar bakılması gereken sorular:\n- ` + wrongList.join("\n- ");
-      }
+      if (wrongList.length === 0) waText += `\nTüm soruları doğru cevapladı! 🎉`;
+      else waText += `\nTekrar bakılması gereken sorular:\n- ` + wrongList.join("\n- ");
 
       const waUrl = `https://wa.me/?text=${encodeURIComponent(waText)}`;
 
